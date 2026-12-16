@@ -1,0 +1,92 @@
+{
+  "version": "0.2.0",
+  "seed": 42,
+  "folds": 5,
+  "target": "target",
+  "selection_metric": "macro_f1",
+  "rows_original": 178,
+  "rows_after_exact_deduplication": 178,
+  "train_rows": 133,
+  "holdout_rows": 45,
+  "numeric_features": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "categorical_features": [],
+  "checks": {
+    "exact_duplicates_removed": 0,
+    "review_potential_leakage_names": [],
+    "preprocessing_fit_scope": "training fold only",
+    "split": "stratified random",
+    "group_column": null,
+    "holdout_group_overlap": null
+  },
+  "cv_leaderboard": [
+    {
+      "model": "random_forest",
+      "accuracy_mean": 0.9851851851851852,
+      "macro_f1_mean": 0.9853801169590642,
+      "balanced_accuracy_mean": 0.9878787878787879,
+      "macro_f1_std": 0.029239766081871333,
+      "fold_macro_f1": [
+        0.9269005847953217,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "logistic_regression",
+      "accuracy_mean": 0.9774928774928775,
+      "macro_f1_mean": 0.9777443609022557,
+      "balanced_accuracy_mean": 0.9812121212121212,
+      "macro_f1_std": 0.01820480715840188,
+      "fold_macro_f1": [
+        0.9619047619047619,
+        0.9619047619047619,
+        1.0,
+        0.9649122807017543,
+        1.0
+      ]
+    },
+    {
+      "model": "knn",
+      "accuracy_mean": 0.9552706552706554,
+      "macro_f1_mean": 0.9563352826510721,
+      "balanced_accuracy_mean": 0.9618181818181817,
+      "macro_f1_std": 0.041724689716297655,
+      "fold_macro_f1": [
+        0.891812865497076,
+        1.0,
+        0.9296296296296296,
+        0.9602339181286549,
+        1.0
+      ]
+    }
+  ],
+  "selected_model": "random_forest",
+  "holdout": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "balanced_accuracy": 1.0
+  },
+  "feature_count": 13,
+  "environment": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}

@@ -1,7 +1,7 @@
 # Experiment architecture
 
-Input validation → exact-row deduplication → stratified train/holdout split → per-fold preprocessing + training → rank by CV macro F1 → fit winner on training data → one held-out evaluation.
+Input validation → exact-row deduplication → stratified random or group-isolated holdout → per-fold preprocessing + training → rank by CV macro F1 → fit winner on training data → one held-out evaluation.
 
-All transformations are fitted inside sklearn pipelines. Fold scores, seed, class-aware metrics and software versions are persisted. The leaderboard uses CV only; the holdout is not used for model selection. Conflicting feature duplicates are rejected. Suspect feature names are advisory, not proof of leakage.
+All transformations are fitted inside sklearn pipelines. Group-aware mode uses GroupShuffleSplit and StratifiedGroupKFold, excludes the group identifier from features, rejects train/holdout or fold overlap, and requires class representation in all folds. Results include software versions, seeds, fold-level scores, row counts and optional quality gate. Repeated evaluation on one holdout can itself overfit; use a separate final test set for important decisions.
 
-Scope: tabular classification with i.i.d. random splitting. Grouped observations, temporal data, high-cardinality features, causal leakage, model calibration, nested tuning and production monitoring need separate treatment.
+Scope: tabular classification. Temporal/causal leakage, nested tuning, calibration, fairness evaluation, deployment and production monitoring are separate tasks. Exact duplicate removal and feature-name warnings are safeguards, not complete leakage detection.
